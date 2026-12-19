@@ -10,36 +10,35 @@ Extensive app builder based on [j-hc](https://github.com/j-hc/revanced-magisk-mo
 
 ## Obtainium
 
-Las publicaciones numéricas (`16`, `17`, etc.) son compilaciones conjuntas y
-actualizaciones de módulos Magisk. **No son versiones de las aplicaciones.**
-Una compilación puede incluir solo Twitter y no una actualización de Photos.
+Numbered releases (`16`, `17`, etc.) are joint builds and Magisk module updates.
+**They are not app versions.** A build may include only Twitter and no Photos update.
 
-Los APK también se publican por aplicación con su versión en la etiqueta:
-`googlephotos-devanced-v7.92.0.977185651`, por ejemplo. El workflow
-**Publish existing APKs for Obtainium** recupera los últimos APK existentes de
-las publicaciones numéricas sin recompilarlos ni cambiar sus firmas.
-Las nuevas compilaciones mantienen estas publicaciones automáticamente.
-Una recompilación de la misma versión conserva el APK publicado originalmente.
+APKs are also published per app with the version in the tag, for example
+`googlephotos-devanced-v7.92.0.977185651`. The **Publish existing APKs for Obtainium**
+workflow recovers the latest existing APKs from the numbered releases without
+rebuilding them or changing their signatures. New builds keep these releases
+up to date automatically. Rebuilding the same version keeps the originally
+published APK.
 
-### Corregir una entrada existente
+### Fixing an existing entry
 
-En Obtainium, abre la aplicación y edita sus opciones de origen usando la URL
-`https://github.com/Jalec88/Morphe-apps` y estos ajustes:
+In Obtainium, open the app and edit its source options using the URL
+`https://github.com/Jalec88/Morphe-apps` and these settings:
 
-| Ajuste | Valor |
+| Setting | Value |
 | --- | --- |
-| Filtro de títulos de publicaciones | Uno de los filtros de la tabla siguiente |
-| Filtro de APK | Uno de los filtros de la tabla siguiente |
-| Volver a publicaciones anteriores (fallback) | Activado |
-| Usar título como versión | Desactivado |
-| Recortar versión / expresión regular | `(?<=-v).+` |
-| Grupo de coincidencia | `$0` |
-| Detección/reconciliación de versión instalada | Activada |
-| Usar código de versión como versión | Desactivado |
-| Usar fecha de publicación como versión | Desactivado |
-| Ordenar publicaciones | Fecha de publicación |
+| Release title filter | One of the filters in the table below |
+| APK filter | One of the filters in the table below |
+| Fall back to older releases | Enabled |
+| Use title as version | Disabled |
+| Trim version / regular expression | `(?<=-v).+` |
+| Match group | `$0` |
+| Installed version detection/reconciliation | Enabled |
+| Use version code as version | Disabled |
+| Use release date as version | Disabled |
+| Sort releases | Release date |
 
-| Aplicación | Filtro de títulos | Filtro de APK |
+| App | Title filter | APK filter |
 | --- | --- | --- |
 | Google Photos | `^googlephotos-devanced [0-9]` | `^googlephotos-devanced-v.*-all\.apk$` |
 | YouTube | `^youtube-morphe [0-9]` | `^youtube-morphe-v.*-all\.apk$` |
@@ -47,21 +46,20 @@ En Obtainium, abre la aplicación y edita sus opciones de origen usando la URL
 | Reddit | `^reddit-morphe [0-9]` | `^reddit-morphe-v.*-all\.apk$` |
 | Twitter | `^twitter-piko [0-9]` | `^twitter-piko-v.*-all\.apk$` |
 
-Para Music, conserva la selección automática de arquitectura. No selecciones
-archivos `module.zip` como APK.
+For Music, keep the automatic architecture selection. Do not select
+`module.zip` files as the APK.
 
-**“This app config may prevent updates”**: toca el aviso para ver su causa.
-Si indica que varias publicaciones recientes fueron filtradas, es esperable
-en este repositorio compartido: pueden corresponder a otras aplicaciones.
-En las opciones de salud de actualizaciones de esa entrada puedes desactivar
-solo la comprobación de **publicaciones filtradas**. Conserva las demás
-comprobaciones; un error de red, descarga o instalación requiere revisar su
-mensaje específico. Este ajuste no crea actualizaciones nuevas.
+**“This app config may prevent updates”**: tap the warning to see its cause.
+If it says several recent releases were filtered out, that is expected in this
+shared repository: they may belong to other apps. In that entry's update-health
+options you can disable only the **filtered releases** check. Keep the other
+checks; a network, download or install error requires reading its specific
+message. This setting does not create new updates.
 
-Guarda y vuelve a buscar actualizaciones. Photos debe mostrar la versión de
-su APK (por ejemplo `7.92.0.977185651`), en lugar de `16`. Estos ajustes se
-aplican en el teléfono: los cambios del repositorio no editan las entradas
-ya guardadas en Obtainium. No hace falta desinstalar Google Photos.
+Save and check for updates again. Photos should show its APK version (for example
+`7.92.0.977185651`) instead of `16`. These settings apply on the phone: changes
+to the repository do not edit entries already saved in Obtainium. There is no
+need to uninstall Google Photos.
 
 ## Building Locally
 
